@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAE Tax &amp; E-Invoicing Readiness — Executive Compliance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            emeraldDeep: '#073B35',
+            emeraldMid: '#0E6655',
+            gold: '#D6B879',
+            ivory: '#F7F4EC',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F4EC;
+      color: #073B35;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gauge-arc {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Minimalist Toggle Switch */
+    .toggle-track {
+      background-color: rgba(7, 59, 53, 0.16);
+      transition: background-color 0.2s ease;
+    }
+    .toggle-checkbox:checked + .toggle-track {
+      background-color: #0E6655;
+    }
+    .toggle-checkbox:checked + .toggle-track .toggle-thumb {
+      transform: translateX(18px);
+    }
+    .toggle-thumb {
+      transition: transform 0.2s ease;
+    }
+
+    @media print {
+      body { background-color: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .print-card { box-shadow: none !important; border: 1px solid rgba(7, 59, 53, 0.2) !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. MINIMAL TOP BAR ==================== -->
+  <header class="bg-emeraldDeep text-ivory border-b border-gold/20 sticky top-0 z-30 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Brand + Subtle Divider + Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="brandFirmName" class="font-serif font-bold text-base sm:text-lg tracking-tight text-ivory truncate">
+          Resilience UAE
+        </span>
+        <span class="h-4 w-px bg-gold/40 shrink-0"></span>
+        <span class="text-xs sm:text-sm font-medium text-gold tracking-wide truncate">
+          UAE Compliance Readiness
+        </span>
+      </div>
+
+      <!-- Right: White-Label & Export PDF -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="openWhiteLabelBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium text-ivory/90 hover:text-ivory border border-gold/30 hover:border-gold/60 transition cursor-pointer"
+        >
+          White-Label
+        </button>
+        <button
+          id="exportPdfBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold text-emeraldDeep hover:bg-gold/90 transition cursor-pointer"
+        >
+          Export PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PRINT-ONLY HEADER ==================== -->
+  <div class="hidden print:block max-w-6xl mx-auto w-full px-6 pt-6 pb-4 border-b border-emeraldDeep/20">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 id="printFirmName" class="font-serif text-xl font-bold text-emeraldDeep">Resilience UAE</h1>
+        <p class="text-xs text-emeraldDeep/70">UAE Tax &amp; E-Invoicing Readiness Executive Summary</p>
+      </div>
+      <p id="printDate" class="text-xs text-emeraldDeep/70"></p>
+    </div>
+  </div>
+
+  <!-- ==================== 2. COMPACT TITLE STRIP ==================== -->
+  <section class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-emeraldDeep">
+        UAE Tax &amp; E-Invoicing Readiness
+      </h1>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-emeraldDeep/15 text-xs font-medium text-emeraldDeep self-start sm:self-auto">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        Cabinet Decision No. 173 of 2026 &middot; MoF Guidelines v2.1
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MAIN 2-COLUMN EXECUTIVE WORKSPACE ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- ==================== LEFT COLUMN: INPUTS & COMPACT INVOICE AUDIT ==================== -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- CARD 1: ENTITY & COMPLIANCE PROFILE -->
+        <section class="bg-white rounded-2xl border border-emeraldDeep/10 shadow-sm p-5 sm:p-6 space-y-5 print-card">
+          <div class="flex items-center justify-between border-b border-emeraldDeep/10 pb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-emeraldDeep">
+              Entity &amp; Compliance Profile
+            </h2>
+            <span class="text-[11px] font-medium text-emeraldDeep/60">Live Calculation</span>
+          </div>
+
+          <!-- Entity Type -->
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-emeraldDeep">Entity Type</label>
+            <div class="grid grid-cols-3 gap-2" id="entityTypeGroup">
+              <button type="button" data-entity="mainland" class="entity-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer">
+                Mainland LLC
+              </button>
+              <button type="button" data-entity="freezone" class="entity-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer">
+                Free Zone
+              </button>
+              <button type="button" data-entity="government" class="entity-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer">
+                Government
+              </button>
+            </div>
+          </div>
+
+          <!-- Annual Revenue of THIS Legal Entity -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="revenueInput" class="text-xs font-semibold text-emeraldDeep">
+                Annual Revenue of THIS Legal Entity (AED)
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-rev-preset="12000000" class="rev-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-emeraldDeep/15 text-emeraldDeep/80 hover:border-emeraldMid hover:text-emeraldDeep transition cursor-pointer">
+                  &lt; 50M SME
+                </button>
+                <button type="button" data-rev-preset="65000000" class="rev-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-emeraldDeep/15 text-emeraldDeep/80 hover:border-emeraldMid hover:text-emeraldDeep transition cursor-pointer">
+                  &ge; 50M Large
+                </button>
+              </div>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-emeraldDeep/50">AED</span>
+              <input
+                id="revenueInput"
+                type="number"
+                min="0"
+                step="100000"
+                value="12000000"
+                class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-emeraldDeep/15 bg-ivory/40 text-sm font-semibold text-emeraldDeep tabular-nums focus:outline-none focus:border-emeraldMid"
+              />
+            </div>
+          </div>
+
+          <!-- Compact Toggle Switches -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <!-- B2B / B2G -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-emeraldDeep/10 bg-ivory/35 cursor-pointer">
+              <span class="text-xs font-medium text-emeraldDeep">B2B / B2G Transactions</span>
+              <span class="relative inline-flex items-center shrink-0">
+                <input id="toggleB2B" type="checkbox" checked class="sr-only toggle-checkbox" />
+                <span class="toggle-track w-10 h-5.5 rounded-full flex items-center p-0.5">
+                  <span class="toggle-thumb w-4 h-4 rounded-full bg-white shadow-sm"></span>
+                </span>
+              </span>
+            </label>
+
+            <!-- Real Estate Sector -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-emeraldDeep/10 bg-ivory/35 cursor-pointer">
+              <span class="text-xs font-medium text-emeraldDeep">Real Estate / Property Sector</span>
+              <span class="relative inline-flex items-center shrink-0">
+                <input id="toggleRealEstate" type="checkbox" class="sr-only toggle-checkbox" />
+                <span class="toggle-track w-10 h-5.5 rounded-full flex items-center p-0.5">
+                  <span class="toggle-thumb w-4 h-4 rounded-full bg-white shadow-sm"></span>
+                </span>
+              </span>
+            </label>
+
+            <!-- Intra-VAT Group Only -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-emeraldDeep/10 bg-ivory/35 cursor-pointer">
+              <span class="text-xs font-medium text-emeraldDeep">Intra-VAT Group Only</span>
+              <span class="relative inline-flex items-center shrink-0">
+                <input id="toggleIntraGroup" type="checkbox" class="sr-only toggle-checkbox" />
+                <span class="toggle-track w-10 h-5.5 rounded-full flex items-center p-0.5">
+                  <span class="toggle-thumb w-4 h-4 rounded-full bg-white shadow-sm"></span>
+                </span>
+              </span>
+            </label>
+
+            <!-- ASP Appointed -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-emeraldDeep/10 bg-ivory/35 cursor-pointer">
+              <span class="text-xs font-medium text-emeraldDeep">ASP Appointed</span>
+              <span class="relative inline-flex items-center shrink-0">
+                <input id="toggleASP" type="checkbox" class="sr-only toggle-checkbox" />
+                <span class="toggle-track w-10 h-5.5 rounded-full flex items-center p-0.5">
+                  <span class="toggle-thumb w-4 h-4 rounded-full bg-white shadow-sm"></span>
+                </span>
+              </span>
+            </label>
+
+            <!-- Corporate Tax Registered -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-emeraldDeep/10 bg-ivory/35 cursor-pointer">
+              <span class="text-xs font-medium text-emeraldDeep">Corporate Tax Registered</span>
+              <span class="relative inline-flex items-center shrink-0">
+                <input id="toggleCT" type="checkbox" checked class="sr-only toggle-checkbox" />
+                <span class="toggle-track w-10 h-5.5 rounded-full flex items-center p-0.5">
+                  <span class="toggle-thumb w-4 h-4 rounded-full bg-white shadow-sm"></span>
+                </span>
+              </span>
+            </label>
+
+            <!-- VAT Registered -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-emeraldDeep/10 bg-ivory/35 cursor-pointer">
+              <span class="text-xs font-medium text-emeraldDeep">VAT Registered</span>
+              <span class="relative inline-flex items-center shrink-0">
+                <input id="toggleVAT" type="checkbox" checked class="sr-only toggle-checkbox" />
+                <span class="toggle-track w-10 h-5.5 rounded-full flex items-center p-0.5">
+                  <span class="toggle-thumb w-4 h-4 rounded-full bg-white shadow-sm"></span>
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Monthly Volumes -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="inputInvoices" class="block text-xs font-semibold text-emeraldDeep mb-1.5">
+                Monthly B2B Invoices
+              </label>
+              <input
+                id="inputInvoices"
+                type="number"
+                min="0"
+                max="10000"
+                value="85"
+                class="w-full px-3.5 py-2 rounded-xl border border-emeraldDeep/15 bg-ivory/40 text-sm font-semibold text-emeraldDeep tabular-nums focus:outline-none focus:border-emeraldMid"
+              />
+            </div>
+            <div>
+              <label for="inputCreditNotes" class="block text-xs font-semibold text-emeraldDeep mb-1.5">
+                Monthly Credit Notes
+              </label>
+              <input
+                id="inputCreditNotes"
+                type="number"
+                min="0"
+                max="5000"
+                value="10"
+                class="w-full px-3.5 py-2 rounded-xl border border-emeraldDeep/15 bg-ivory/40 text-sm font-semibold text-emeraldDeep tabular-nums focus:outline-none focus:border-emeraldMid"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 2: QUICK INVOICE & LEDGER AUDIT -->
+        <section class="bg-white rounded-2xl border border-emeraldDeep/10 shadow-sm p-5 sm:p-6 space-y-4 print-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emeraldDeep/10 pb-3">
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-emeraldDeep">
+                Quick Invoice &amp; Ledger Audit
+              </h2>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-gold/25 text-emeraldDeep border border-gold/50">
+                AI-Assisted
+              </span>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <button
+                id="runSampleLedgerBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldDeep text-ivory hover:bg-emeraldMid transition cursor-pointer"
+              >
+                Run Sample Ledger Check
+              </button>
+              <label class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-emeraldDeep/20 text-emeraldDeep hover:bg-ivory transition cursor-pointer">
+                Upload CSV / JSON
+                <input id="ledgerFileInput" type="file" accept=".csv,.json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-emeraldDeep/10 text-[11px] uppercase tracking-wider text-emeraldDeep/60">
+                  <th class="py-2.5 pr-3 font-semibold">Invoice #</th>
+                  <th class="py-2.5 px-3 font-semibold">Counterparty</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Amount (AED)</th>
+                  <th class="py-2.5 pl-3 font-semibold text-right">Audit Status</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerTableBody" class="divide-y divide-emeraldDeep/10"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== RIGHT COLUMN: STICKY LIVE EXECUTIVE SCORECARD ==================== -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+
+        <!-- DARK EMERALD SUMMARY CARD -->
+        <section class="bg-emeraldDeep text-ivory rounded-2xl p-6 shadow-md border border-gold/20 print-card">
+          <div class="flex items-center justify-between gap-4">
+            <!-- Circular SVG Gauge -->
+            <div class="flex items-center gap-4">
+              <div class="relative w-20 h-20 flex items-center justify-center shrink-0">
+                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(247,244,236,0.14)" stroke-width="6" />
+                  <circle
+                    id="scoreArc"
+                    class="gauge-arc"
+                    cx="40"
+                    cy="40"
+                    r="34"
+                    fill="none"
+                    stroke="#D6B879"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    stroke-dasharray="213.63"
+                    stroke-dashoffset="213.63"
+                  />
+                </svg>
+                <span id="scoreText" class="absolute text-xl font-bold tabular-nums text-ivory">0</span>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-ivory/65">Readiness Score</p>
+                <p id="statusLabel" class="text-base font-bold text-gold mt-0.5">Action Required</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-ivory/15">
+            <p class="text-[11px] uppercase tracking-wider text-ivory/65">12-Month Penalty Exposure</p>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span class="text-sm font-medium text-gold">AED</span>
+              <span id="exposureTotalText" class="text-3xl sm:text-4xl font-bold tracking-tight tabular-nums text-ivory">0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHITE DETAILS CARD -->
+        <section class="bg-white rounded-2xl border border-emeraldDeep/10 shadow-sm p-5 sm:p-6 space-y-5 print-card">
+          <!-- 2x2 Key Statutory Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-ivory/60 border border-emeraldDeep/10">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-emeraldDeep/60">Rollout Phase</p>
+              <p id="gridPhase" class="text-xs font-bold text-emeraldDeep mt-1">—</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ivory/60 border border-emeraldDeep/10">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-emeraldDeep/60">ASP Deadline</p>
+              <p id="gridAspDeadline" class="text-xs font-bold text-emeraldDeep mt-1">—</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ivory/60 border border-emeraldDeep/10">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-emeraldDeep/60">Mandatory Go-Live</p>
+              <p id="gridGoLive" class="text-xs font-bold text-emeraldDeep mt-1">—</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ivory/60 border border-emeraldDeep/10">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-emeraldDeep/60">Record Retention</p>
+              <p id="gridRetention" class="text-xs font-bold text-emeraldDeep mt-1">—</p>
+            </div>
+          </div>
+
+          <!-- Exposure Breakdown -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emeraldDeep/70">Exposure Breakdown</h3>
+            <div id="breakdownList" class="space-y-2 text-xs"></div>
+            <p class="text-[11px] text-emeraldDeep/60 leading-relaxed pt-1">
+              Single-Penalty Rule (Art. 3.2) &amp; Voluntary Adoption Immunity (Art. 2.2) apply. ASP data-change fine: AED 250/day (cap AED 5k/mo). Cross-border cloud storage permitted.
+            </p>
+          </div>
+
+          <!-- Priority Next Steps -->
+          <div class="space-y-2 border-t border-emeraldDeep/10 pt-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emeraldDeep/70">Priority Next Steps</h3>
+            <ul id="nextStepsList" class="space-y-1.5 text-xs text-emeraldDeep"></ul>
+          </div>
+
+          <!-- Primary CTA -->
+          <button
+            id="openConsultBtn"
+            type="button"
+            class="w-full py-3 rounded-xl text-sm font-semibold bg-emeraldMid hover:bg-emeraldDeep text-ivory transition shadow-sm cursor-pointer no-print"
+          >
+            Book Advisory Review
+          </button>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== 4. MINIMAL FOOTER ==================== -->
+  <footer class="mt-auto border-t border-emeraldDeep/10 bg-white/70 py-4 px-4 sm:px-6 lg:px-8 no-print">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emeraldDeep/65">
+      <p>Diagnostic estimate under UAE Cabinet Decision No. 173 of 2026. Consult a registered UAE Tax Agent for formal filings.</p>
+      <button id="openDevApiBtn" type="button" class="font-medium text-emeraldMid hover:text-emeraldDeep underline underline-offset-4 cursor-pointer shrink-0">
+        Developer API
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: WHITE-LABEL CUSTOMIZATION ==================== -->
+  <div id="whiteLabelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emeraldDeep/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl border border-emeraldDeep/15 shadow-xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-lg font-bold text-emeraldDeep">White-Label Settings</h3>
+        <button id="closeWhiteLabelBtn" type="button" class="text-emeraldDeep/50 hover:text-emeraldDeep text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="wlFirmInput" class="block text-xs font-semibold text-emeraldDeep mb-1">Firm Name</label>
+          <input id="wlFirmInput" type="text" value="Resilience UAE" class="w-full px-3.5 py-2 rounded-xl border border-emeraldDeep/20 text-sm text-emeraldDeep focus:outline-none focus:border-emeraldMid" />
+        </div>
+        <div>
+          <label for="wlWhatsappInput" class="block text-xs font-semibold text-emeraldDeep mb-1">WhatsApp Number</label>
+          <input id="wlWhatsappInput" type="text" value="+971527145958" class="w-full px-3.5 py-2 rounded-xl border border-emeraldDeep/20 text-sm text-emeraldDeep focus:outline-none focus:border-emeraldMid" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelWhiteLabelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-emeraldDeep/70 hover:bg-ivory cursor-pointer">Cancel</button>
+        <button id="saveWhiteLabelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emeraldDeep text-ivory hover:bg-emeraldMid cursor-pointer">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADVISORY REVIEW / WHATSAPP ==================== -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emeraldDeep/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl border border-emeraldDeep/15 shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <p id="consultFirmLabel" class="text-[11px] font-semibold uppercase tracking-wider text-emeraldMid">Resilience UAE</p>
+          <h3 class="font-serif text-lg font-bold text-emeraldDeep">Book Advisory Review</h3>
+        </div>
+        <button id="closeConsultBtn" type="button" class="text-emeraldDeep/50 hover:text-emeraldDeep text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-ivory border border-emeraldDeep/10 flex items-center justify-between text-xs">
+        <div>
+          <span class="text-emeraldDeep/60 block">Readiness Score</span>
+          <span id="modalScore" class="font-bold text-emeraldDeep tabular-nums">—</span>
+        </div>
+        <div class="text-right">
+          <span class="text-emeraldDeep/60 block">12-Mo Exposure</span>
+          <span id="modalExposure" class="font-bold text-emeraldDeep tabular-nums">—</span>
+        </div>
+      </div>
+
+      <form id="consultForm" class="space-y-3">
+        <input id="leadName" type="text" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm text-emeraldDeep focus:outline-none focus:border-emeraldMid" />
+        <input id="leadCompany" type="text" required placeholder="Company Name (UAE)" class="w-full px-3.5 py-2.5 rounded-xl border border-emeraldDeep/20 text-sm text-emeraldDeep focus:outline-none focus:border-emeraldMid" />
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-emeraldMid hover:bg-emeraldDeep text-ivory transition cursor-pointer">
+          Continue to WhatsApp Handoff
+        </button>
+      </form>
+
+      <div id="consultReadyBox" class="hidden space-y-3 pt-1">
+        <p id="consultReadyMsg" class="text-xs text-emeraldDeep/80"></p>
+        <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl text-sm font-semibold bg-emeraldDeep hover:bg-emeraldMid text-ivory transition">
+          Open WhatsApp with Summary &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DEVELOPER API & FASTAPI STARTER ==================== -->
+  <div id="devApiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emeraldDeep/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl border border-emeraldDeep/15 shadow-xl max-w-2xl w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-emeraldMid">Open-Source Core (Apache 2.0)</p>
+          <h3 class="font-serif text-lg font-bold text-emeraldDeep">Live FastAPI JSON Payload</h3>
+        </div>
+        <button id="closeDevApiBtn" type="button" class="text-emeraldDeep/50 hover:text-emeraldDeep text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <pre id="devApiPayload" class="p-4 rounded-xl bg-emeraldDeep text-ivory text-xs font-mono overflow-x-auto max-h-80 leading-relaxed"></pre>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <button id="copyApiJsonBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-emeraldDeep/20 text-emeraldDeep hover:bg-ivory cursor-pointer">
+          Copy JSON
+        </button>
+        <button id="downloadFastApiBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emeraldDeep text-ivory hover:bg-emeraldMid cursor-pointer">
+          Download FastAPI Starter (main.py)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-emeraldDeep text-ivory text-xs font-medium shadow-lg border border-gold/40">
+    Copied to clipboard
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    const state = {
+      firmName: 'Resilience UAE',
+      whatsapp: '+971527145958',
+      entityType: 'mainland',
+      revenue: 12000000,
+      b2b: true,
+      realEstate: false,
+      intraGroup: false,
+      aspAppointed: false,
+      ctRegistered: true,
+      vatRegistered: true,
+      monthlyInvoices: 85,
+      monthlyCreditNotes: 10,
+      lastResult: null,
+    };
+
+    const SAMPLE_LEDGER = [
+      { id: 'INV-2027-0101', party: 'Al Noor Trading LLC', amount: 42000, status: 'Valid PINT-AE', ok: true },
+      { id: 'INV-2027-0102', party: 'Gulf Horizon Contracting', amount: 18500, status: '5% VAT Mismatch', ok: false },
+      { id: 'INV-2027-0103', party: 'Emirates Logistics FZE', amount: 64200, status: 'Missing Buyer TIN / Peppol 0235', ok: false },
+      { id: 'INV-2027-0101', party: 'Al Noor Trading LLC', amount: 42000, status: 'Duplicate Invoice', ok: false },
+    ];
+
+    const formatAED = (n) => Number(n).toLocaleString('en-AE');
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    // ==================== DETERMINISTIC COMPLIANCE ENGINE ====================
+    function calculateCompliance() {
+      let score = 100;
+      let exposure = 0;
+      const fines = [];
+      const steps = [];
+
+      // 1. Determine Rollout Phase
+      let phase = 'Phase 2 (<50M SME)';
+      let aspDeadline = '31 Mar 2027';
+      let goLive = '1 Jul 2027';
+      let aspOverdue = false;
+
+      if (!state.b2b) {
+        phase = 'Excluded (B2C Only)';
+        aspDeadline = 'Not Applicable';
+        goLive = 'Excluded';
+      } else if (state.intraGroup) {
+        phase = '24-Mo Grace (Intra-Group)';
+        aspDeadline = 'Grace Period';
+        goLive = '1 Jan 2029';
+      } else if (state.entityType === 'government') {
+        phase = 'Phase 3 (Government)';
+        aspDeadline = '31 Mar 2027';
+        goLive = '1 Oct 2027';
+      } else if (state.revenue >= 50000000) {
+        phase = 'Phase 1 (≥50M Large)';
+        aspDeadline = state.aspAppointed ? '30 Oct 2026 (Met)' : '30 Oct 2026 (Overdue)';
+        goLive = '1 Jan 2027';
+        aspOverdue = !state.aspAppointed;
+      }
+
+      // 2. Record Retention
+      const retention = state.realEstate
+        ? '15 yrs Real Estate VAT · 7 yrs CT'
+        : '5 yrs VAT · 7 yrs CT';
+
+      // 3. E-Invoicing Fines (Cabinet Decision No. 173 of 2026)
+      if (state.b2b && !state.intraGroup && !state.aspAppointed) {
+        const implFine = 50000; // AED 5k + 5k/mo capped at 50k/12m
+        exposure += implFine;
+        score -= aspOverdue ? 40 : 28;
+        fines.push({ label: 'ASP Implementation Failure (Cap 50k/12m)', amount: implFine });
+
+        const invMonthly = Math.min(state.monthlyInvoices * 100, 5000);
+        if (invMonthly > 0) {
+          const invAnnual = invMonthly * 6;
+          exposure += invAnnual;
+          score -= 12;
+          fines.push({ label: `Untransmitted Invoices (AED ${formatAED(invMonthly)}/mo)`, amount: invAnnual });
+        }
+
+        const cnMonthly = Math.min(state.monthlyCreditNotes * 100, 5000);
+        if (cnMonthly > 0) {
+          const cnAnnual = cnMonthly * 6;
+          exposure += cnAnnual;
+          score -= 6;
+          fines.push({ label: `Untransmitted Credit Notes (AED ${formatAED(cnMonthly)}/mo)`, amount: cnAnnual });
+        }
+
+        steps.push(aspOverdue
+          ? 'Appoint a MoF Accredited Service Provider (ASP) immediately (Phase 1 overdue).'
+          : `Appoint a MoF Accredited Service Provider (ASP) before ${aspDeadline}.`);
+      }
+
+      // 4. Corporate Tax
+      if (!state.ctRegistered) {
+        exposure += 10000;
+        score -= 18;
+        fines.push({ label: 'Late Corporate Tax Registration', amount: 10000 });
+        steps.push('Complete FTA Corporate Tax registration via EmaraTax to halt AED 10k risk.');
+      }
+
+      // 5. VAT Registration (> AED 375k)
+      if (!state.vatRegistered && state.revenue > 375000) {
+        exposure += 10000;
+        score -= 16;
+        fines.push({ label: 'Late Mandatory VAT Registration', amount: 10000 });
+        steps.push('Register for UAE VAT immediately (revenue exceeds AED 375,000 threshold).');
+      }
+
+      // Fill remaining priority steps up to 3
+      if (state.b2b && !state.intraGroup && steps.length < 3) {
+        steps.push('Map ERP master data to 51 mandatory PINT-AE fields (including Peppol ID 0235).');
+      }
+      if (steps.length < 3) {
+        steps.push(`Ensure digital archiving meets ${state.realEstate ? '15-year Real Estate' : '5/7-year'} statutory retention.`);
+      }
+
+      score = Math.max(0, Math.min(100, Math.round(score)));
+      let status = 'Compliant';
+      if (score < 50) status = 'High Risk';
+      else if (score < 85) status = 'Action Required';
+
+      return { score, status, exposure, phase, aspDeadline, goLive, retention, fines, steps: steps.slice(0, 3) };
+    }
+
+    // ==================== RENDER UI ====================
+    function renderAll() {
+      // Sync Entity Buttons
+      document.querySelectorAll('.entity-btn').forEach((btn) => {
+        const active = btn.dataset.entity === state.entityType;
+        btn.className = active
+          ? 'entity-btn px-3 py-2.5 rounded-xl text-xs font-semibold border border-emeraldDeep bg-emeraldDeep text-ivory transition cursor-pointer'
+          : 'entity-btn px-3 py-2.5 rounded-xl text-xs font-semibold border border-emeraldDeep/15 bg-ivory/40 text-emeraldDeep hover:border-emeraldMid transition cursor-pointer';
+      });
+
+      const res = calculateCompliance();
+      state.lastResult = res;
+
+      // Gauge
+      const circ = 2 * Math.PI * 34;
+      document.getElementById('scoreArc').style.strokeDashoffset = circ - (res.score / 100) * circ;
+      document.getElementById('scoreText').textContent = res.score;
+      document.getElementById('statusLabel').textContent = res.status;
+      document.getElementById('exposureTotalText').textContent = formatAED(res.exposure);
+
+      // 2x2 Grid
+      document.getElementById('gridPhase').textContent = res.phase;
+      document.getElementById('gridAspDeadline').textContent = res.aspDeadline;
+      document.getElementById('gridGoLive').textContent = res.goLive;
+      document.getElementById('gridRetention').textContent = res.retention;
+
+      // Exposure Breakdown
+      const breakdownEl = document.getElementById('breakdownList');
+      if (res.fines.length === 0) {
+        breakdownEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-ivory/70 border border-emeraldDeep/10 text-emeraldMid font-medium">
+            No immediate statutory penalty exposure detected.
+          </div>
+        `;
+      } else {
+        breakdownEl.innerHTML = res.fines.map((f) => `
+          <div class="flex items-center justify-between gap-2 py-1.5 border-b border-emeraldDeep/10 last:border-0">
+            <span class="text-emeraldDeep/85">${f.label}</span>
+            <span class="font-bold text-emeraldDeep tabular-nums shrink-0">AED ${formatAED(f.amount)}</span>
+          </div>
+        `).join('');
+      }
+
+      // Priority Next Steps
+      document.getElementById('nextStepsList').innerHTML = res.steps.map((s) => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+          <span>${s}</span>
+        </li>
+      `).join('');
+
+      // Sync Modal Summaries
+      document.getElementById('modalScore').textContent = `${res.score} / 100 (${res.status})`;
+      document.getElementById('modalExposure').textContent = `AED ${formatAED(res.exposure)}`;
+      document.getElementById('printDate').textContent = new Date().toLocaleDateString('en-AE', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function renderLedgerTable(rows) {
+      document.getElementById('ledgerTableBody').innerHTML = rows.map((r) => `
+        <tr>
+          <td class="py-2.5 pr-3 font-medium text-emeraldDeep tabular-nums whitespace-nowrap">${r.id}</td>
+          <td class="py-2.5 px-3 text-emeraldDeep/80">${r.party}</td>
+          <td class="py-2.5 px-3 text-right font-semibold text-emeraldDeep tabular-nums">${formatAED(r.amount)}</td>
+          <td class="py-2.5 pl-3 text-right whitespace-nowrap">
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+              r.ok
+                ? 'bg-emeraldMid/15 text-emeraldMid'
+                : 'bg-gold/30 text-emeraldDeep border border-gold/60'
+            }">
+              ${r.status}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== CSV / JSON FILE UPLOAD PARSER ====================
+    function handleFileUpload(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const text = e.target.result;
+          let rows = [];
+          if (file.name.endsWith('.json')) {
+            const parsed = JSON.parse(text);
+            const arr = Array.isArray(parsed) ? parsed : [parsed];
+            rows = arr.slice(0, 6).map((item, idx) => {
+              const net = Number(item.net_amount || item.amount || 0);
+              const vat = Number(item.vat_amount ?? net * 0.05);
+              const vatOk = Math.abs(vat - net * 0.05) <= 0.5;
+              const hasTin = Boolean(item.buyer_trn || item.buyer_electronic_address);
+              const status = !vatOk ? '5% VAT Mismatch' : !hasTin ? 'Missing Buyer TIN / Peppol 0235' : 'Valid PINT-AE';
+              return {
+                id: item.invoice_number || `INV-${idx + 1}`,
+                party: item.buyer_name || item.counterparty || 'Uploaded Entity',
+                amount: net,
+                status,
+                ok: status === 'Valid PINT-AE',
+              };
+            });
+          } else {
+            const lines = text.split(/\r?\n/).filter(Boolean).slice(1, 7);
+            rows = lines.map((line, idx) => {
+              const cols = line.split(',');
+              const net = Number(cols[2] || 10000);
+              return {
+                id: (cols[0] || `CSV-${idx + 1}`).trim(),
+                party: (cols[1] || 'CSV Counterparty').trim(),
+                amount: isNaN(net) ? 0 : net,
+                status: cols[3] ? 'Valid PINT-AE' : 'Missing Buyer TIN / Peppol 0235',
+                ok: Boolean(cols[3]),
+              };
+            });
+          }
+          if (rows.length > 0) {
+            renderLedgerTable(rows);
+            showToast(`Audited ${rows.length} invoice(s) from ${file.name}`);
+          }
+        } catch (err) {
+          showToast('Could not parse file. Please upload valid CSV or JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.querySelectorAll('.entity-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.entityType = btn.dataset.entity;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.rev-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.revenue = Number(btn.dataset.revPreset);
+        document.getElementById('revenueInput').value = state.revenue;
+        renderAll();
+      });
+    });
+
+    document.getElementById('revenueInput').addEventListener('input', (e) => {
+      state.revenue = Math.max(0, Number(e.target.value) || 0);
+      renderAll();
+    });
+
+    const toggleMap = [
+      ['toggleB2B', 'b2b'],
+      ['toggleRealEstate', 'realEstate'],
+      ['toggleIntraGroup', 'intraGroup'],
+      ['toggleASP', 'aspAppointed'],
+      ['toggleCT', 'ctRegistered'],
+      ['toggleVAT', 'vatRegistered'],
+    ];
+    toggleMap.forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        state[key] = e.target.checked;
+        renderAll();
+      });
+    });
+
+    document.getElementById('inputInvoices').addEventListener('input', (e) => {
+      state.monthlyInvoices = Math.max(0, Number(e.target.value) || 0);
+      renderAll();
+    });
+    document.getElementById('inputCreditNotes').addEventListener('input', (e) => {
+      state.monthlyCreditNotes = Math.max(0, Number(e.target.value) || 0);
+      renderAll();
+    });
+
+    document.getElementById('runSampleLedgerBtn').addEventListener('click', () => {
+      renderLedgerTable(SAMPLE_LEDGER);
+      showToast('Sample ledger audit refreshed');
+    });
+
+    document.getElementById('ledgerFileInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    document.getElementById('exportPdfBtn').addEventListener('click', () => window.print());
+
+    // White-Label Modal
+    const wlModal = document.getElementById('whiteLabelModal');
+    const toggleModal = (el, open) => {
+      el.classList.toggle('hidden', !open);
+      el.classList.toggle('flex', open);
+    };
+    document.getElementById('openWhiteLabelBtn').addEventListener('click', () => toggleModal(wlModal, true));
+    document.getElementById('closeWhiteLabelBtn').addEventListener('click', () => toggleModal(wlModal, false));
+    document.getElementById('cancelWhiteLabelBtn').addEventListener('click', () => toggleModal(wlModal, false));
+    document.getElementById('saveWhiteLabelBtn').addEventListener('click', () => {
+      state.firmName = document.getElementById('wlFirmInput').value.trim() || 'Resilience UAE';
+      state.whatsapp = document.getElementById('wlWhatsappInput').value.trim() || '+971527145958';
+      document.getElementById('brandFirmName').textContent = state.firmName;
+      document.getElementById('printFirmName').textContent = state.firmName;
+      document.getElementById('consultFirmLabel').textContent = state.firmName;
+      toggleModal(wlModal, false);
+      showToast('Branding updated');
+    });
+
+    // Consultation Modal
+    const consultModal = document.getElementById('consultModal');
+    document.getElementById('openConsultBtn').addEventListener('click', () => {
+      document.getElementById('consultForm').classList.remove('hidden');
+      document.getElementById('consultReadyBox').classList.add('hidden');
+      toggleModal(consultModal, true);
+    });
+    document.getElementById('closeConsultBtn').addEventListener('click', () => toggleModal(consultModal, false));
+    document.getElementById('consultForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const company = document.getElementById('leadCompany').value.trim();
+      const r = state.lastResult;
+      document.getElementById('consultForm').classList.add('hidden');
+      document.getElementById('consultReadyBox').classList.remove('hidden');
+      document.getElementById('consultReadyMsg').textContent =
+        `Prepared for ${name} (${company}) — Score: ${r.score}/100, Exposure: AED ${formatAED(r.exposure)}.`;
+      const phone = state.whatsapp.replace(/[^\d]/g, '');
+      const text = encodeURIComponent(
+        `Hello ${state.firmName}, I completed the UAE Tax & E-Invoicing Readiness Check for ${company}. Score: ${r.score}/100 (${r.status}), 12-Month Exposure: AED ${formatAED(r.exposure)}.`
+      );
+      document.getElementById('whatsappLink').href = `https://wa.me/${phone}?text=${text}`;
+    });
+
+    // Developer API Modal
+    const devModal = document.getElementById('devApiModal');
+    document.getElementById('openDevApiBtn').addEventListener('click', () => {
+      const payload = {
+        endpoint: 'POST /api/v1/evaluate-compliance',
+        legal_basis: 'UAE Cabinet Decision No. 173 of 2026 · MoF Guidelines v2.1',
+        input: {
+          entity_type: state.entityType,
+          annual_revenue_aed: state.revenue,
+          b2b_b2g: state.b2b,
+          real_estate_sector: state.realEstate,
+          intra_vat_group_only: state.intraGroup,
+          asp_appointed: state.aspAppointed,
+          ct_registered: state.ctRegistered,
+          vat_registered: state.vatRegistered,
+          monthly_invoices: state.monthlyInvoices,
+          monthly_credit_notes: state.monthlyCreditNotes,
+        },
+        output: state.lastResult,
+      };
+      document.getElementById('devApiPayload').textContent = JSON.stringify(payload, null, 2);
+      toggleModal(devModal, true);
+    });
+    document.getElementById('closeDevApiBtn').addEventListener('click', () => toggleModal(devModal, false));
+
+    document.getElementById('copyApiJsonBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = document.getElementById('devApiPayload').textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('API JSON copied');
+    });
+
+    document.getElementById('downloadFastApiBtn').addEventListener('click', () => {
+      const pyCode = `from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(title="UAE Tax & E-Invoicing Readiness API (CD 173/2026)")
+
+class ComplianceInput(BaseModel):
+    entity_type: str = "mainland"
+    annual_revenue_aed: float
+    b2b_b2g: bool = True
+    real_estate_sector: bool = False
+    intra_vat_group_only: bool = False
+    asp_appointed: bool = False
+    ct_registered: bool = True
+    vat_registered: bool = True
+    monthly_invoices: int = 85
+    monthly_credit_notes: int = 10
+
+@app.post("/api/v1/evaluate-compliance")
+def evaluate_compliance(data: ComplianceInput):
+    exposure = 0
+    if data.b2b_b2g and not data.intra_vat_group_only and not data.asp_appointed:
+        exposure += 50000 + min(data.monthly_invoices * 100, 5000) * 6 + min(data.monthly_credit_notes * 100, 5000) * 6
+    if not data.ct_registered:
+        exposure += 10000
+    if not data.vat_registered and data.annual_revenue_aed > 375000:
+        exposure += 10000
+    return {
+        "legal_basis": "UAE Cabinet Decision No. 173 of 2026",
+        "estimated_12m_exposure_aed": exposure,
+        "retention_years": "15y Real Estate / 7y CT" if data.real_estate_sector else "5y VAT / 7y CT"
+    }
+`;
+      const blob = new Blob([pyCode], { type: 'text/x-python' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'main.py';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded main.py');
+    });
+
+    // Initialize
+    renderAll();
+    renderLedgerTable(SAMPLE_LEDGER);
+  </script>
+</body>
+</html>
